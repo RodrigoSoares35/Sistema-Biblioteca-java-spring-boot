@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link css e bootstrap  -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <title>Home</title>
+    
+</head>
+<body>
+    
+    <header>
+         <nav class="navbar navbar-expand-sm bg-black navbar-dark py-1">
+            <ul class="navbar-nav">
+            </ul>
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-danger" type="submit">Sair</button>
+                    </form>
+              </li>
+            </ul>
+          </nav>
+    </header>
+    <main>
+        <div class="text-center" style="margin-top: 1%; padding-top: 0;">
+           <br>
+            <h1 class="text-center mb-4" Style="color: white; font-size: 65px ">Dashboard</h1>
+            <h3 Style="color: white">Olá, <span sec:authentication="name"></span></h3>
+            <div class="text-center mt-3">
+                <h5  Style="color: white"><span id="data"></span> - ⏰<span id="hora"></span></h5>
+            </div>
+        </div>
+        <br>
+            <section >
+                <!-- Conteúdo principal -->
+                <div class="container mt-1">
+                    <hr>
+                        <div class="text-center" style="margin-top: 1%; padding-top: 0;">
+                            <h1 class="text-center mb-4" Style="color: white; font-size: 50px ">Livros</h1>
+                           
+                        </div>
+                        <br>
+                             <!-- Livros -->
+                            <div class="row g-3" >
+                                <!-- Lista de Clientes -->
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100" style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Cadastrar</b></h3>
+                                            <a th:href="@{/cadastrar-livro}"class="img-groove"> <img th:src="@{/img/salvar.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Pesquisar</b></h3>
+                                                <a th:href="@{/pesquisar-livro}"class="img-groove">
+                                                  <img th:src="@{/img/pesquisarlivro.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";>  
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Coleção</b></h3>
+                                                <a th:href="@{/listar-livro}"class="img-groove" >
+                                                   <img th:src="@{/img/lista.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";>  
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Leitores-->
+                                <br>
+                                <hr>
+                                 <div class="text-center" style="margin-top: 1%; padding-top: 0;">
+                                    <h1 class="text-center mb-4" Style="color: white; font-size: 50px ">Leitores</h1>
+                               </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Cadastrar</b></h3>
+                                                <a th:href="@{/estatistica-contrato}"class="img-groove" >
+                                                <img th:src="@{/img/adicionar_usuario.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Pesquisar</b></h3>
+                                                <a th:href="@{/trocar-senha}" class="img-groove">
+                                                 <img th:src="@{/img/pesquisar_usuario.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                 <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Coleção</b></h3>
+                                                <a  th:href="@{/listar-logAcesso}" class="img-groove">
+                                                 <img th:src="@{/img/lista_usuario.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 45%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                 <!-- Emprestimo-->
+                                <br>
+                                <hr>
+                                 <div class="text-center" style="margin-top: 1%; padding-top: 0;">
+                                    <h1 class="text-center mb-4" Style="color: white; font-size: 50px ">Emprestimos</h1>
+                               </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Cadastrar</b></h3>
+                                                <a th:href="@{/estatistica-contrato}"class="img-groove" >
+                                                <img th:src="@{/img/cadastrar_empr.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 55%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Pesquisar</b></h3>
+                                                <a th:href="@{/trocar-senha}" class="img-groove">
+                                                 <img th:src="@{/img/pesquisar_empr.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 55%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                 <div class="col-md-4">
+                                    <div class="card text-center h-100"style="background-color: #FCF9EA">
+                                        <div class="card-body">
+                                            <h3 class="card-title"><b>Coleção</b></h3>
+                                                <a  th:href="@{/listar-logAcesso}" class="img-groove">
+                                                 <img th:src="@{/img/lista_empr.png}" alt="Logo" class="img-fluid"
+                                                 style="width: 55%; margin-top: 0";>
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                    
+                            </div>
+                            <br>
+                                <hr>
+                                    </div>  
+                                    </section>
+                                    </main>
+                                    <footer class="text-center mt-5 mb-3">
+                                        <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
+                                            <p>&copy; 2025 RodrigoSoares versão 2.0</p>
+                                    </footer>
+                                    <script>
+                                    function atualizarData() {
+                                        const agora = new Date();
+                                        const dataHoraFormatada = agora.toLocaleString('pt-BR', {
+                                            weekday: 'long', 
+                                            day: '2-digit',
+                                            month: '2-digit',
+                                            year: 'numeric'
+                                        });
+                                        document.getElementById('data').textContent = dataHoraFormatada;
+                                    }
+
+                                    atualizarData();
+   
+                                   function atualizarHora() {
+                                        const agora = new Date();
+                                        const dataHoraFormatada = agora.toLocaleString('pt-BR', {
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                //            second: '2-digit'
+                                        });
+                                        document.getElementById('hora').textContent = dataHoraFormatada;
+                                    }
+
+                                    atualizarHora();
+                                   setInterval(atualizarHora, 1000); // atualiza a cada segundo
+                                    </script>
+                                    <!-- Link js e bootstrap   -->
+                                    <script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+                                    <script th:src="@{/js/app.js}"></script>
+                                    </body>
+
+                                    </html>

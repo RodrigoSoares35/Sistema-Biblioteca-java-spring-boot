@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link css e bootstrap  -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <title>Trocar Senha</title>
+</head>
+<body>
+    <header>
+     <nav class="navbar navbar-expand-sm bg-black navbar-dark">
+        <ul class="navbar-nav">
+            <li class="nav-item active">
+                <a class="nav-link" th:href="@{/home}"><img th:src="@{/img/logo2.png}" class="img-fluid" style="width: 15%";></a>
+            </li>
+        </ul>
+    </nav>
+    </header>
+    <main class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+        <section>
+            <h1 class="text-center mb-4" style="color: white">Trocar Senha</h1>
+            
+            <div class="text-center mt-3">
+                <h3 Style="color: white">Seu nome de Usuário, <span sec:authentication="name"></span>.</h3>
+            </div>
+            <br>
+            <!-- Mensagem de sucesso/erro -->
+            <div th:if="${mensagem}" class="alert alert-info text-center">
+                <p th:text="${mensagem}"></p>
+            </div>
+
+            <form style="width:600px;" th:action="@{/trocar-senha}" method="post">
+                <div class="mb-3">
+                    <h4 for="usuario" class="form-label"><b>Nome do Usuário:</b></h4>
+                    <input type="text" name="username" class="form-control" id="usuario" required>
+                </div>
+
+                <div class="mb-3">
+                    <h4 for="novaSenha" class="form-label"><b>Nova Senha:</b></h4>
+                    <input type="password" name="novaSenha" class="form-control" id="novaSenha" required>
+                </div>
+
+                <div class="mb-3">
+                    <h4 for="repetirSenha" class="form-label"><b>Repita a Nova Senha:</b></h4>
+                    <input type="password" name="repetirSenha" class="form-control" id="repetirSenha" required>
+                </div>
+
+                <br>
+                    <div class="d-flex justify-content-center align-items-center">
+                        <button type="submit" class="btn btn-success mb-6" style="width: 10em; border-radius: 6em;">
+                            Atualizar
+                        </button>
+                    </div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="text-center mt-1 mb-1">
+              <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
+              <p>&copy; 2025 RodrigoSoares</p>
+       </div>
+    </footer>
+     
+</body>
+</html>

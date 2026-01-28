@@ -1,0 +1,81 @@
+body 
+
+{
+    background: linear-gradient(180.61deg,
+            #3BC1A8 15.16%,
+            #249E94 30%,
+            #005461 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+ 
+}
+
+*{
+    
+    margin: 0%;
+    padding: 0%;
+}
+
+.login{
+    font-size: 16px;
+    font-family: var(--fonte-secundaria);
+    color:black;
+    margin: 5%;
+   
+}
+.centralizar {
+    display: flex;
+    justify-content: center;
+    
+    
+}
+.borde{
+    border: 2px solid black;
+    width: 50%;
+    margin-top: 10%;
+    border-radius: 2%;
+   /* background-color: rgb(176, 224, 243); background-color: var(--cor-secundaria);*/
+
+}
+
+  .formulario{
+    margin-left: 10px; 
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px; 
+     background-color: #f8f9fa;
+  }
+  .formulario-container {
+    display: flex;
+    gap: 1px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1px;
+  }
+
+  .form-container {
+    border: 1px solid #007bff;
+    border-radius: 10px;
+    padding: 5px;
+    background-color: #f8f9fa;
+    width: 300px;
+    
+    
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+  
+.img-groove {
+    display: inline-block;
+/*    padding: 10px;
+    border-radius: 12px;*/
+    transition: all 0.2s ease;
+}
+
+.img-groove:hover {
+/*    border-style: ridge;*/
+    transform: scale(1.05);
+}

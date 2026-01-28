@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Buscar Cliente</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Link css e bootstrap  -->
+        <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-sm bg-black navbar-dark">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Dashboard</button></a>
+                </li> 
+            </ul>
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#"><button onclick= "imprimirPdf()" class="btn btn-secondary">Imprimir</button></a>
+            </li>    
+         </ul>
+          </nav>
+          <br>
+        </header>
+        <main>
+            <h1 style="text-align: center; color: white">Faça sua Busca:</h1>
+             <br> 
+        <section class="container mt-4">
+          <div class="row g-3 justify-content-center">
+              
+              <!--CAMPOS DE BUSCA-->
+              
+               <div class="col-md-4">
+                <form class="form-container" action="/pesquisar-livro" method="get">
+                    <div class="form-group">
+                        <label for="nomeLivro"><b>Nome Do Livro:</b></label>
+                        <input type="text" name="nomeLivro" class="form-control" id="nomeLivro" placeholder="" required>
+                    </div>
+                    <div class="form-group text-center">
+                       <button type="submit" class="btn btn-primary">Buscar</button>  
+                    </div>
+                </form>
+            </div>
+              
+
+              <div class="col-md-4">
+                <form class="form-container" action="/pesquisar-autor" method="get">
+                    <div class="form-group">
+                        <label for="autor"><b>Nome do Autor:</b></label>
+                    <input type="text" name="autor" class="form-control" id="autor" placeholder="" required>
+                    </div>
+                    <div class="form-group text-center">
+                       <button type="submit" class="btn btn-primary">Buscar</button>  
+                    </div>
+                </form>
+            </div>
+              
+               <div class="col-md-4">
+                <form class="form-container" action="/pesquisar-categoria" method="get">
+                    <div class="form-group">
+                        <label for="categoria"><b>Categoria:</b></label>
+                          <select class="form-select" id="categoria" name="categoria" aria-label="Selecione" required>
+                            <option value="">Selecione</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Fantasia">Fantasia</option>
+                            <option value="Ficcao Cientifica">Ficção Científica</option>
+                            <option value="Suspense">Suspense</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Misterio">Mistério</option>
+                            <option value="Política">Política</option>
+                            <option value="Biografia">Biografia</option>
+                            <option value="Autoajuda">Autoajuda</option>
+                            <option value="Historia">História</option>
+                            <option value="Filosofia">Filosofia</option>
+                            <option value="Religioso">Religioso</option>
+                            <option value="Infantil">Infantil</option>
+                            <option value="Juvenil">Sociologia</option>
+                            <option value="Educacao">Educação</option>
+                            <option value="Programacao">Programação</option>
+                            <option value="Matemática">Matemática</option>
+                            <option value="Química">Química</option>
+                            <option value="Física">Física</option>
+                            <option value="Direito">Direito</option>
+                            <option value="Administração">Administração</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Culinaria">Culinária</option>
+                       </select>
+                    </div>
+                    <div class="form-group text-center">
+                       <button type="submit" class="btn btn-primary">Buscar</button>  
+                    </div>
+                </form>
+            </div>
+              
+          </div>
+        </section>
+                 <br>
+                <div>
+                    <h3 style="text-align: center">RESULTADO DA BUSCA</h3>
+                    <hr>
+                </div>
+            <section class="formulario">
+               
+               <div th:if="${resultadoLivro != null and !resultadoLivro.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                       <th scope="col">ID</th>
+                       <th scope="col">Livro</th>
+                       <th scope="col">Autor</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Localização</th>
+                        <th class="nao-imprimir" scope="col">Atualizar</th>
+                        <th class="nao-imprimir" scope="col">Excluir</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="l : ${resultadoLivro}">
+                       <td th:text="${l.id}"></td>
+                       <td th:text="${l.nomeLivro}"></td>
+                       <td th:text="${l.autor}"></td>
+                       <td th:text="${l.categoria}"></td>
+                       <td th:text="${l.localizacao}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
+                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoLivro != null and resultadoLivro.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!.</p>
+    </div>
+
+                 <section class="formulario">
+               <div th:if="${resultadoAutor != null and !resultadoAutor.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                      <th scope="col">ID</th>
+                       <th scope="col">Autor</th>
+                       <th scope="col">Livro</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Localização</th>
+                        <th class="nao-imprimir" scope="col">Atualizar</th>
+                        <th class="nao-imprimir" scope="col">Excluir</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="a : ${resultadoAutor}">
+                      <td th:text="${a.id}"></td>
+                       <td th:text="${a.autor}"></td>
+                       <td th:text="${a.nomeLivro}"></td>
+                       <td th:text="${a.categoria}"></td>
+                       <td th:text="${a.localizacao}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${a.id})}" class="btn btn-primary">+</a></td>
+                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${a.id})}">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoAutor != null and resultadoAutor.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!</p>
+    </div>
+
+                 <section class="formulario">
+               <div th:if="${resultadoCategoria != null and !resultadoCategoria.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                       <th scope="col">ID</th>
+                       <th scope="col">Categoria</th>
+                       <th scope="col">Livro</th>
+                       <th scope="col">Autor</th>
+                       <th scope="col">Localização</th>
+                       <th class="nao-imprimir" scope="col">Atualizar</th>
+                       <th class="nao-imprimir" scope="col">Excluir</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="c : ${resultadoCategoria}">
+                       <td th:text="${c.id}"></td>
+                        <td th:text="${c.categoria}"></td>
+                       <td th:text="${c.nomeLivro}"></td>
+                       <td th:text="${c.autor}"></td>
+                       <td th:text="${c.localizacao}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">+</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoClienteEmpresarial != null and resultadoClienteEmpresarial.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!</p>
+    </div>
+          
+        </main>
+        <footer class="text-center mt-5 mb-3">
+            <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
+              <p>&copy; 2025 RodrigoSoares</p>
+        </footer>
+         <script>
+                function imprimirPdf() {
+                    window.print();
+                }
+            </script>
+            <style>
+                @media print {
+
+    a[href]:after {
+        content: none !important;
+    }
+
+    /* Esconde tudo */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostra apenas o relatório */
+    .formulario, .formulario *,
+    .titulo-pdf {
+        visibility: visible;
+    }
+
+    /* Remove botões/ações */
+    .nao-imprimir {
+        display: none !important;
+    }
+
+    /* Layout do título */
+    .titulo-pdf {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* Área da tabela */
+    .formulario {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        margin-right:5px;
+        width: 97%;
+    }
+
+    /* Tabela mais limpa */
+    table {
+        font-size: 14px;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #f0f0f0 !important;
+        font-weight: bold;
+    }
+
+    th, td {
+        padding: 6px;
+        border: 1px solid #000;
+    }
+
+                }
+            </style>    
+    </body>
+</html>

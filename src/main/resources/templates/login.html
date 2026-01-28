@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link css e bootstrap  -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <title>Login</title>
+</head>
+    <body th:style="'margin:0; padding:0; 
+    background: url('+ @{/img/logo.png} + ') no-repeat center center; 
+    background-size: contain; background-color: transparent; background-attachment: fixed;'">
+        
+         <header>
+
+        </header>
+        <main class="centralizar" style="display: flex; justify-content: center; 
+                     align-items: center; min-height: 100vh;">
+<!--             <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">-->
+
+            <section style="
+                        background-color: rgba(255, 255, 255, 0.4);  /* leve overlay para destacar o formulário */
+                        padding: 20px 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 0 100px rgba(0,0,0,0.3);
+                    ">
+                <h2 class="form-label"><b>Login</b></h2>
+                <form class="login" th:action="@{/login}" method="post">
+                    <div class="mb-3 mt-3">
+                        <h4 class="form-label"><b>Usuário:</b></h4>
+                        <input type="text" class="form-control" name="username" style="border: 1px solid black;">
+                    </div>
+                    <div class="mb-3">
+                        <h4 class="form-label"><b>Senha:</b></h4>
+                        <input type="password" class="form-control" name="password" style="border: 1px solid black;">
+                    </div>
+                    <center>
+                         <button type="submit" class="btn btn-primary" style="width: 50%">Entrar</button>
+                    </center>
+                   
+                </form>
+            </section>
+        </main>
+        <footer>
+
+        </footer>
+     <!-- Link js e bootstrap   -->
+   <script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+   <script th:src="@{/js/app.js}"></script>
+    </body>
+</html>
+

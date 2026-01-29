@@ -30,7 +30,7 @@ public class LivroController {
     
      @GetMapping("/listar-livro")
     public String listaLivro(Model model) {
-        model.addAttribute("listaLivro", livroService.listarTodosLivro());
+        model.addAttribute("listaLivro", livroService.ListarTodosLivro());
         return "lista-livro";
     }
     
@@ -58,7 +58,7 @@ public String salvarLivro(
             model.addAttribute("salvo", "Livro salvo com sucesso ✅");
             return "home";
         } else {
-            livroService.atualizarLivro(livro.getId(), livro);
+            livroService.AtualizarLivro(livro.getId(), livro);
             return "redirect:/listar-livro";
         }
 
@@ -70,7 +70,7 @@ public String salvarLivro(
 }
     @GetMapping("/deletar-livro/{id}")
         public String deletarLivro(@PathVariable Integer id) {
-        livroService.deletarLivro(id);
+        livroService.DeletarLivro(id);
         return "redirect:/listar-livro";
 }
     @GetMapping("/atualizarLivro/{id}")
@@ -85,7 +85,7 @@ public String salvarLivro(
         List<Livro> resultadoLivro = new ArrayList<>();
 
         if (nomeLivro != null && !nomeLivro.isEmpty()) {
-            resultadoLivro = livroService.buscarPorLivro(nomeLivro);
+            resultadoLivro = livroService.BuscarPorLivro(nomeLivro);
         }
 
         model.addAttribute("resultadoLivro", resultadoLivro);
@@ -97,7 +97,7 @@ public String salvarLivro(
         List<Livro> resultadoAutor = new ArrayList<>();
 
         if (autor != null && !autor.isEmpty()) {
-            resultadoAutor = livroService.buscarPorAutor(autor);
+            resultadoAutor = livroService.BuscarPorAutor(autor);
         }
 
         model.addAttribute("resultadoAutor", resultadoAutor);
@@ -109,7 +109,7 @@ public String salvarLivro(
         List<Livro> resultadoCategoria = new ArrayList<>();
 
         if (categoria != null && !categoria.isEmpty()) {
-            resultadoCategoria = livroService.buscarPorCategoria(categoria);
+            resultadoCategoria = livroService.BuscarPorCategoria(categoria);
         }
 
         model.addAttribute("resultadoCategoria", resultadoCategoria);

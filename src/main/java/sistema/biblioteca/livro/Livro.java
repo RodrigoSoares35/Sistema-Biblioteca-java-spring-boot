@@ -1,6 +1,7 @@
 
 package sistema.biblioteca.livro;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,6 +25,7 @@ public class Livro {
    
     private String categoria;
     
+    @Column(unique=true, nullable = false)
     private String localizacao;
     
     private boolean disponivel = true;

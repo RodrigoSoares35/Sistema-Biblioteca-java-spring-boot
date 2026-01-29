@@ -20,7 +20,7 @@ public class Usuario {
     
      @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     private String nome;
     
@@ -32,9 +32,5 @@ public class Usuario {
     
     
     private String endereco;
-    
-   
-    private String dataNascimento;
-
-    
+  
 }

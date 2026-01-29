@@ -17,7 +17,7 @@ public class LivroService {
         return livroRepository.save(livro);
     
     }
-     public Livro atualizarLivro(Integer livroId, Livro livroRequest) {
+     public Livro AtualizarLivro(Integer livroId, Livro livroRequest) {
 
         Livro livro = getLivroId(livroId);
 
@@ -32,7 +32,7 @@ public class LivroService {
         return livroRepository.save(livro);
 
     }
-      public List<Livro> listarTodosLivro() {
+      public List<Livro> ListarTodosLivro() {
     return livroRepository.findAll();
 
     }
@@ -42,7 +42,7 @@ public class LivroService {
      -> new ResourceNotFoundException("livro não encontrado " + livroId));
 
     }
-       public void deletarLivro(Integer livroId) {
+       public void DeletarLivro(Integer livroId) {
 
         Livro livro = getLivroId(livroId);
 
@@ -50,19 +50,15 @@ public class LivroService {
 
     }
 
-    public List<Livro> getTodosLivro() {
-        return livroRepository.findAll();
-    }
-    
-     public List<Livro> buscarPorLivro(String nomeLivro) {
+     public List<Livro> BuscarPorLivro(String nomeLivro) {
        return livroRepository.findByNomeLivroContaining(nomeLivro);
     }
      
-     public List<Livro> buscarPorAutor(String autor) {
+     public List<Livro> BuscarPorAutor(String autor) {
        return livroRepository.findByAutorContaining(autor);
     }
 
-    public List<Livro> buscarPorCategoria(String categoria) {
+    public List<Livro> BuscarPorCategoria(String categoria) {
          return livroRepository.findByCategoriaContaining(categoria);
     }
 }

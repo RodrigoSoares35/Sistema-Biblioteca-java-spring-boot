@@ -61,7 +61,7 @@ public String SalvarUsuario(
 
     } catch (DataIntegrityViolationException e) {
         // Mensagem amigável para o usuário
-        model.addAttribute("erro", "Já existe um  com o CPF informado ⚠️.");
+        model.addAttribute("erro", "Já existe um Usuário com o CPF informado ⚠️");
         return "cadastrar-usuario";
     }
 }

@@ -50,6 +50,14 @@ public class UsuarioService {
         usuarioRepository.deleteById(usuario.getId());
 
     }
+    
+     public List<Usuario> BuscarPorNome(String nome) {
+       return usuarioRepository.findByNomeContaining(nome);
+    }
+     
+     public List<Usuario> BuscarPorCpf(String cpf) {
+       return usuarioRepository.findByCpfContaining(cpf);
+    }
 
 
 }

@@ -32,5 +32,8 @@ public class Usuario {
     
     
     private String endereco;
+    
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL)
+    private List<Emprestimo> emprestimos;
   
 }

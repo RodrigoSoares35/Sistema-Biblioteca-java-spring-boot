@@ -129,7 +129,8 @@
                        <td th:text="${l.localizacao}"></td>
                        <td th:text="${l.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
-                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}">🗑</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}"
+                        onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');">🗑</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -149,6 +150,7 @@
                        <th scope="col">Livro</th>
                         <th scope="col">Categoria</th>
                         <th scope="col">Localização</th>
+                        <th scope="col">Status</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
                         <th class="nao-imprimir" scope="col">Excluir</th>
                      </tr>
@@ -160,6 +162,7 @@
                        <td th:text="${a.nomeLivro}"></td>
                        <td th:text="${a.categoria}"></td>
                        <td th:text="${a.localizacao}"></td>
+                        <td th:text="${a.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${a.id})}" class="btn btn-primary">+</a></td>
                         <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${a.id})}">🗑</a></td>
                      </tr>
@@ -181,6 +184,7 @@
                        <th scope="col">Livro</th>
                        <th scope="col">Autor</th>
                        <th scope="col">Localização</th>
+                       <th scope="col">Status</th>
                        <th class="nao-imprimir" scope="col">Atualizar</th>
                        <th class="nao-imprimir" scope="col">Excluir</th>
                      </tr>
@@ -192,6 +196,7 @@
                        <td th:text="${c.nomeLivro}"></td>
                        <td th:text="${c.autor}"></td>
                        <td th:text="${c.localizacao}"></td>
+                       <td th:text="${c.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">+</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}">🗑</a></td>
                      </tr>

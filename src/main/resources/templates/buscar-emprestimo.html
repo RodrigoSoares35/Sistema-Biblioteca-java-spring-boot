@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Buscar Emprestimo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Link css e bootstrap  -->
+        <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-sm bg-black navbar-dark">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Dashboard</button></a>
+                </li> 
+            </ul>
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#"><button onclick= "imprimirPdf()" class="btn btn-secondary">Imprimir</button></a>
+            </li>    
+         </ul>
+          </nav>
+          <br>
+        </header>
+        <main>
+            <h1 style="text-align: center; color: white">Faça sua Busca:</h1>
+             <br> 
+        <section class="container mt-4">
+          <div class="row g-3 justify-content-center">
+              
+              <!--CAMPOS DE BUSCA-->
+              
+               <div class="col-md-4">
+                <form class="form-container" action="/pesquisar-livroId" method="get">
+                    <div class="form-group">
+                        <label for="Livro_id"><b>ID Do Livro:</b></label>
+                        <input type="number" name="livro_id" class="form-control" id="livro_id" placeholder="" required>
+                    </div>
+                    <div class="form-group text-center">
+                       <button type="submit" class="btn btn-primary">Buscar</button>  
+                    </div>
+                </form>
+            </div>
+              
+
+              <div class="col-md-4">
+                <form class="form-container" action="/pesquisar-usuarioId" method="get">
+                    <div class="form-group">
+                        <label for="usuario_id"><b>ID do Usuário:</b></label>
+                    <input type="text" name="usuario_id" class="form-control" id="usuario_id" placeholder="" required>
+                    </div>
+                    <div class="form-group text-center">
+                       <button type="submit" class="btn btn-primary">Buscar</button>  
+                    </div>
+                </form>
+            </div>
+      
+          </div>
+        </section>
+                 <br>
+                <div>
+                    <h3 style="text-align: center">RESULTADO DA BUSCA</h3>
+                    <hr>
+                </div>
+            <section class="formulario">
+               
+               <div th:if="${resultadoLivroId != null and !resultadoLivroId.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                       <th scope="col">ID</th>
+                       <th scope="col">ID do Livro</th>
+                       <th scope="col">ID do Usuárior</th>
+                        <th scope="col">Emprestimo</th>
+                        <th scope="col">Devolução</th>
+                        <th class="nao-imprimir" scope="col">Atualizar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="l : ${resultadoLivroId}">
+                       <td th:text="${l.id}"></td>
+                       <td th:text="${l.livro.id}"></td>
+                       <td th:text="${l.usuario.id}"></td>
+                       <td th:text="${l.dataEmprestimo}"></td>
+                       <td th:text="${l.dataDevolucao}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${l.id})}"
+                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo:}?');">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoLivroId != null and resultadoLivroId.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!.</p>
+    </div>
+
+                 <section class="formulario">
+               <div th:if="${resultadoUsuarioId != null and !resultadoUsuarioId.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                       <th scope="col">ID</th>
+                       <th scope="col">ID do Usuário</th>
+                       <th scope="col">ID do Livro</th>
+                        <th scope="col">Emprestimo</th>
+                        <th scope="col">Devolução</th>
+                        <th class="nao-imprimir" scope="col">Atualizar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="u : ${resultadoUsuarioId}">
+                      <td th:text="${u.id}"></td>
+                      <td th:text="${u.usuario.id}"></td>
+                       <td th:text="${u.livro.id}"></td>
+                       <td th:text="${u.dataEmprestimo}"></td>
+                       <td th:text="${u.dataDevolucao}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${u.id})}" class="btn btn-primary">+</a></td>
+                        <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${u.id})}">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoUsuarioId != null and resultadoUsuarioId.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!</p>
+    </div>
+
+<!--                 <section class="formulario">
+               <div th:if="${resultadoCategoria != null and !resultadoCategoria.isEmpty()}">
+                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
+                   <thead>
+                     <tr>
+                       <th scope="col">ID</th>
+                       <th scope="col">Categoria</th>
+                       <th scope="col">Livro</th>
+                       <th scope="col">Autor</th>
+                       <th scope="col">Localização</th>
+                       <th scope="col">Status</th>
+                       <th class="nao-imprimir" scope="col">Atualizar</th>
+                       <th class="nao-imprimir" scope="col">Excluir</th>
+                     </tr>
+                   </thead>
+                   <tbody>
+                     <tr th:each="c : ${resultadoCategoria}">
+                       <td th:text="${c.id}"></td>
+                        <td th:text="${c.categoria}"></td>
+                       <td th:text="${c.nomeLivro}"></td>
+                       <td th:text="${c.autor}"></td>
+                       <td th:text="${c.localizacao}"></td>
+                       <td th:text="${c.disponivel ? 'Disponível' : 'Emprestado'}"></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">+</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}">🗑</a></td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+    <div th:if="${resultadoClienteEmpresarial != null and resultadoClienteEmpresarial.isEmpty()}">
+    <p style="text-align: center">Nenhum resultado encontrado!</p>
+    </div>-->
+          
+        </main>
+        <footer class="text-center mt-5 mb-3">
+            <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
+              <p>&copy; 2025 RodrigoSoares</p>
+        </footer>
+         <script>
+                function imprimirPdf() {
+                    window.print();
+                }
+            </script>
+            <style>
+                @media print {
+
+    a[href]:after {
+        content: none !important;
+    }
+
+    /* Esconde tudo */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostra apenas o relatório */
+    .formulario, .formulario *,
+    .titulo-pdf {
+        visibility: visible;
+    }
+
+    /* Remove botões/ações */
+    .nao-imprimir {
+        display: none !important;
+    }
+
+    /* Layout do título */
+    .titulo-pdf {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* Área da tabela */
+    .formulario {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        margin-right:5px;
+        width: 97%;
+    }
+
+    /* Tabela mais limpa */
+    table {
+        font-size: 14px;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #f0f0f0 !important;
+        font-weight: bold;
+    }
+
+    th, td {
+        padding: 6px;
+        border: 1px solid #000;
+    }
+
+                }
+            </style>    
+    </body>
+</html>

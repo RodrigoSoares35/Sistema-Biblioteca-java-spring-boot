@@ -36,8 +36,6 @@
             <th scope="col">Categoria</th>
             <th scope="col">Localização</th>
             <th scope="col">Status</th>
-            <th class="nao-imprimir" scope="col">Atualizar</th>
-             <th class="nao-imprimir" scope="col">Excluir</th>
           </tr>
         </thead>
            <tr th:each="l : ${listaLivro}">
@@ -47,8 +45,6 @@
                 <td th:text="${l.categoria}"></td>
                 <td th:text="${l.localizacao}"></td>
                 <td th:text="${l.disponivel ? 'Disponível' : 'Emprestado'}"></td>
-                <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
-                <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}">🗑</a></td>
              </tr>
       </table>
     </section>

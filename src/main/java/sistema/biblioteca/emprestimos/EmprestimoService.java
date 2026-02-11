@@ -19,13 +19,7 @@ public class EmprestimoService {
     
     @Autowired
     LivroRepository livroRepository;
-    
-//    public Emprestimo CriarEmprestimo(Emprestimo emprestimo){
-//        emprestimo.setId(null);
-//        return emprestimoRepository.save(emprestimo);
-//       
-//    }
-    
+   
     public Emprestimo CriarEmprestimo(Emprestimo emprestimo){
 
     emprestimo.setId(null);
@@ -71,6 +65,14 @@ public class EmprestimoService {
 
         emprestimoRepository.deleteById(emprestimo.getId());
 
+    }
+       
+     public List<Emprestimo> BuscarPorId(Integer id) {
+       return emprestimoRepository.findByLivroId(id);
+    }   
+
+    List<Emprestimo> BuscarPorUsuarioId(Integer usuario_id) {
+        return emprestimoRepository.findByUsuarioId(usuario_id);
     }
 
 }

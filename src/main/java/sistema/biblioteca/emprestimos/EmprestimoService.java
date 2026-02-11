@@ -71,7 +71,7 @@ public class EmprestimoService {
        return emprestimoRepository.findByLivroId(id);
     }   
 
-    List<Emprestimo> BuscarPorUsuarioId(Integer usuario_id) {
+    List<Emprestimo> BuscarPorUsuarioId(Integer usuario_id ) {
         return emprestimoRepository.findByUsuarioId(usuario_id);
     }
 

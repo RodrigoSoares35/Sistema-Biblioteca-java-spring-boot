@@ -32,7 +32,9 @@
           <tr>
             <th scope="col">ID</th>
             <th scope="col">ID do Livro</th>
+            <th scope="col">Nome do Livro</th>
             <th scope="col">ID do Usuário</th>
+            <th scope="col">Nome do Usuário</th>
             <th scope="col">Data Emprestimo</th>
             <th scope="col">Data Devolução</th>
             <th class="nao-imprimir" scope="col">Atualizar</th>
@@ -42,7 +44,9 @@
            <tr th:each="e : ${listaEmprestimo}">
                 <td th:text="${e.id}"></td>
                 <td th:text="${e.livro.id}"></td>
+                <td th:text="${e.livro.nomeLivro}"></td>
                 <td th:text="${e.usuario.id}"></td>
+                <td th:text="${e.usuario.nome}"></td>
                 <td th:text="${e.dataEmprestimo}"></td>
                 <td th:text="${e.dataDevolucao}"></td>
                  <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${e.id})}" class="btn btn-primary">+</a></td>

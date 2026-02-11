@@ -14,7 +14,7 @@
             <nav class="navbar navbar-expand-sm bg-black navbar-dark">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Dashboard</button></a>
+                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Home</button></a>
                 </li> 
             </ul>
             <ul class="navbar-nav ms-auto">
@@ -64,30 +64,52 @@
                         <label for="categoria"><b>Categoria:</b></label>
                           <select class="form-select" id="categoria" name="categoria" aria-label="Selecione" required>
                             <option value="">Selecione</option>
-                            <option value="Romance">Romance</option>
+                            
+                            <option value="">---- Literatura ----</option>
+                            <option value="Ficção Nacional">Ficção Nacional</option>
+                            <option value="Ficção Estrangeira">Ficção Estrangeira</option>
+                            <option value="Poesia">Poesia</option>
+                            <option value="Teatro">Teatro</option>
+                            <option value="Crônica e Humor">Crônica e Humor</option>
+                            <option value="Literatura Infantojuvenil">Literatura Infantojuvenil</option>
+                             <option value="Romance">Romance</option>
                             <option value="Fantasia">Fantasia</option>
-                            <option value="Ficcao Cientifica">Ficção Científica</option>
                             <option value="Suspense">Suspense</option>
                             <option value="Terror">Terror</option>
                             <option value="Aventura">Aventura</option>
                             <option value="Drama">Drama</option>
                             <option value="Misterio">Mistério</option>
+                            <option value="Policial">Policial</option>
+                            
+                             <option value="">---- Ciências Humanas ----</option>
+                             <option value="Historia">História</option>
+                             <option value="Filosofia">Filosofia</option>
+                             <option value="Sociologia">Sociologia</option>
+                             <option value="Psicologia">Psicologia</option>
+                             <option value="Geografia">Geografia</option>
+                             <option value="Antropologia">Antropologia</option>
+                             <option value="Educacao">Educação</option>
+                            <option value="Direito">Direito</option>
+                            <option value="Administração">Administração</option>
+                             
+                             <option value="">---- Ciências Exatas e Tecnologia ----</option>
+                             <option value="Programacao">Programação</option>
+                             <option value="Matemática">Matemática</option>
+                             <option value="Química">Química</option>
+                             <option value="Física">Física</option>
+                              <option value="Tecnologia">Tecnologia</option>
+                             
+                             
+                            
+                              <!-- FALTA COMPLETAR -->
                             <option value="Política">Política</option>
                             <option value="Biografia">Biografia</option>
                             <option value="Autoajuda">Autoajuda</option>
-                            <option value="Historia">História</option>
-                            <option value="Filosofia">Filosofia</option>
                             <option value="Religioso">Religioso</option>
                             <option value="Infantil">Infantil</option>
-                            <option value="Juvenil">Sociologia</option>
-                            <option value="Educacao">Educação</option>
-                            <option value="Programacao">Programação</option>
-                            <option value="Matemática">Matemática</option>
-                            <option value="Química">Química</option>
-                            <option value="Física">Física</option>
-                            <option value="Direito">Direito</option>
-                            <option value="Administração">Administração</option>
-                            <option value="Tecnologia">Tecnologia</option>
+                           
+                           
+                           
                             <option value="Culinaria">Culinária</option>
                        </select>
                     </div>
@@ -128,9 +150,9 @@
                        <td th:text="${l.categoria}"></td>
                        <td th:text="${l.localizacao}"></td>
                        <td th:text="${l.disponivel ? 'Disponível' : 'Emprestado'}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');">🗑</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Deletar</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -152,7 +174,7 @@
                         <th scope="col">Localização</th>
                         <th scope="col">Status</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Excluir</th>
+                        <th class="nao-imprimir" scope="col">Deletar</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -163,8 +185,9 @@
                        <td th:text="${a.categoria}"></td>
                        <td th:text="${a.localizacao}"></td>
                         <td th:text="${a.disponivel ? 'Disponível' : 'Emprestado'}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${a.id})}" class="btn btn-primary">+</a></td>
-                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${a.id})}">🗑</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${a.id})}" class="btn btn-primary">Abrir</a></td>
+                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${a.id})}"
+                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -197,8 +220,9 @@
                        <td th:text="${c.autor}"></td>
                        <td th:text="${c.localizacao}"></td>
                        <td th:text="${c.disponivel ? 'Disponível' : 'Emprestado'}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">+</a></td>
-                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}">🗑</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">Abrir</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}"
+                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -211,7 +235,7 @@
         </main>
         <footer class="text-center mt-5 mb-3">
             <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2025 RodrigoSoares</p>
+              <p>&copy; 2026 Rodrigo Soares versão 2.01</p>
         </footer>
          <script>
                 function imprimirPdf() {

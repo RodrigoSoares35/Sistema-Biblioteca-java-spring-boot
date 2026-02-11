@@ -14,7 +14,7 @@
             <nav class="navbar navbar-expand-sm bg-black navbar-dark">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Dashboard</button></a>
+                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Home</button></a>
                 </li> 
             </ul>
             <ul class="navbar-nav ms-auto">
@@ -73,23 +73,27 @@
                      <tr>
                        <th scope="col">ID</th>
                        <th scope="col">ID do Livro</th>
-                       <th scope="col">ID do Usuárior</th>
+                        <th scope="col">Nome do Livro</th>
+                        <th scope="col">ID do Usuário</th>
+                        <th scope="col">Nome do Usuário</th>
                         <th scope="col">Emprestimo</th>
                         <th scope="col">Devolução</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                        <th class="nao-imprimir" scope="col">Deletar</th>
                      </tr>
                    </thead>
                    <tbody>
                      <tr th:each="l : ${resultadoLivroId}">
                        <td th:text="${l.id}"></td>
                        <td th:text="${l.livro.id}"></td>
+                       <td th:text="${l.livro.nomeLivro}"></td>
                        <td th:text="${l.usuario.id}"></td>
+                       <td th:text="${l.usuario.nome}"></td>
                        <td th:text="${l.dataEmprestimo}"></td>
                        <td th:text="${l.dataDevolucao}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${l.id})}" class="btn btn-primary">+</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${l.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${l.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo:}?');">🗑</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -106,22 +110,27 @@
                      <tr>
                        <th scope="col">ID</th>
                        <th scope="col">ID do Usuário</th>
+                       <th scope="col">Nome do Usuário</th>
                        <th scope="col">ID do Livro</th>
+                       <th scope="col">Nome do Livro</th>
                         <th scope="col">Emprestimo</th>
                         <th scope="col">Devolução</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                        <th class="nao-imprimir" scope="col">Deletar</th>
                      </tr>
                    </thead>
                    <tbody>
                      <tr th:each="u : ${resultadoUsuarioId}">
                       <td th:text="${u.id}"></td>
                       <td th:text="${u.usuario.id}"></td>
-                       <td th:text="${u.livro.id}"></td>
-                       <td th:text="${u.dataEmprestimo}"></td>
-                       <td th:text="${u.dataDevolucao}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${u.id})}" class="btn btn-primary">+</a></td>
-                        <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${u.id})}">🗑</a></td>
+                      <td th:text="${u.usuario.nome}"></td>
+                      <td th:text="${u.livro.id}"></td>
+                      <td th:text="${u.livro.nomeLivro}"></td>
+                      <td th:text="${u.dataEmprestimo}"></td>
+                      <td th:text="${u.dataDevolucao}"></td>
+                      <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${u.id})}" class="btn btn-primary">Abrir</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${u.id})}"
+                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -130,41 +139,7 @@
     <div th:if="${resultadoUsuarioId != null and resultadoUsuarioId.isEmpty()}">
     <p style="text-align: center">Nenhum resultado encontrado!</p>
     </div>
-
-<!--                 <section class="formulario">
-               <div th:if="${resultadoCategoria != null and !resultadoCategoria.isEmpty()}">
-                 <table class="table table-bordered border-black table-hover" style="text-align: center;">
-                   <thead>
-                     <tr>
-                       <th scope="col">ID</th>
-                       <th scope="col">Categoria</th>
-                       <th scope="col">Livro</th>
-                       <th scope="col">Autor</th>
-                       <th scope="col">Localização</th>
-                       <th scope="col">Status</th>
-                       <th class="nao-imprimir" scope="col">Atualizar</th>
-                       <th class="nao-imprimir" scope="col">Excluir</th>
-                     </tr>
-                   </thead>
-                   <tbody>
-                     <tr th:each="c : ${resultadoCategoria}">
-                       <td th:text="${c.id}"></td>
-                        <td th:text="${c.categoria}"></td>
-                       <td th:text="${c.nomeLivro}"></td>
-                       <td th:text="${c.autor}"></td>
-                       <td th:text="${c.localizacao}"></td>
-                       <td th:text="${c.disponivel ? 'Disponível' : 'Emprestado'}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">+</a></td>
-                       <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}">🗑</a></td>
-                     </tr>
-                   </tbody>
-                 </table>
-               </div>
-             </section>
-    <div th:if="${resultadoClienteEmpresarial != null and resultadoClienteEmpresarial.isEmpty()}">
-    <p style="text-align: center">Nenhum resultado encontrado!</p>
-    </div>-->
-          
+      
         </main>
         <footer class="text-center mt-5 mb-3">
             <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">

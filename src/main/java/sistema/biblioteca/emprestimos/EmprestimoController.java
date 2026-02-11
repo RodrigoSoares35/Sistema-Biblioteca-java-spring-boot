@@ -86,8 +86,6 @@ public class EmprestimoController {
         
         List<Emprestimo> resultadoLivroId = new ArrayList<>();
         
-         System.out.println("Livro ID recebido: " + livro_id);
-
         if (livro_id != null) {
             resultadoLivroId = emprestimoService.BuscarPorId(livro_id);
         }
@@ -101,8 +99,6 @@ public class EmprestimoController {
         
         List<Emprestimo> resultadoUsuarioId = new ArrayList<>();
         
-         System.out.println("Usuario ID recebido: " + usuario_id);
-
         if (usuario_id != null) {
             resultadoUsuarioId = emprestimoService.BuscarPorUsuarioId(usuario_id);
         }

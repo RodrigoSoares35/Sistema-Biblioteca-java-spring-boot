@@ -35,8 +35,6 @@
             <th scope="col">CPF</th>
             <th scope="col">Telefone</th>
             <th scope="col">Endereço</th>
-            <th class="nao-imprimir" scope="col">Atualizar</th>
-             <th class="nao-imprimir" scope="col">Excluir</th>
           </tr>
         </thead>
            <tr th:each="u : ${listaUsuario}">
@@ -45,8 +43,6 @@
                 <td th:text="${u.cpf}"></td>
                 <td th:text="${u.telefone}"></td>
                 <td th:text="${u.endereco}"></td>
-                 <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${u.id})}" class="btn btn-primary">+</a></td>
-                 <td class="nao-imprimir"><a th:href="@{/deletar-usuario/{id}(id=${u.id})}">🗑</a></td>
              </tr>
       </table>
     </section>
@@ -54,7 +50,7 @@
         <footer>
             <div class="text-center mt-1 mb-1">
               <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2025 RodrigoSoares</p>
+              <p>&copy; 2026 Rodrigo Soares versão</p>
             </div>
             <script>
                 function imprimirPdf() {

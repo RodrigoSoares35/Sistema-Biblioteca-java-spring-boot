@@ -31,13 +31,13 @@
             <form style="width:900px;" th:action="@{/salvarUsuario}" th:object="${usuario}" method="post">
                 
                   <div class="mb-3">
-                    <h4 for="nome" class="form-label"><b>Nome do Usuário:</b></h4>
+                    <h4 for="nome" class="form-label"><b>Usuário:</b></h4>
                     <input type="text" th:field="*{nome}" class="form-control" id="nome" 
                       minlength="3" maxlength="100" required>
                 </div>
                  <div class="row mb-3">
                     <div class="col-md-6">
-                        <h4 for="cpf" class="form-label"><b>CPF:</b></h4>
+                        <h4 for="cpf" class="form-label"><b>Cpf:</b></h4>
                         <input type="text" th:field="*{cpf}" class="form-control" id="cpf" 
                          placeholder="000.000.000-00"
                         pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
@@ -68,7 +68,7 @@
     <footer>
           <div class="text-center mt-1 mb-1">
               <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2026 RodrigoSoares</p>
+              <p>&copy; 2026 Rodrigo Soares versão 2.1</p>
        </div>
     </footer>
      <!-- Link js e bootstrap   -->

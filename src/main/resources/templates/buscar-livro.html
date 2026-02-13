@@ -65,52 +65,89 @@
                           <select class="form-select" id="categoria" name="categoria" aria-label="Selecione" required>
                             <option value="">Selecione</option>
                             
-                            <option value="">---- Literatura ----</option>
-                            <option value="Ficção Nacional">Ficção Nacional</option>
-                            <option value="Ficção Estrangeira">Ficção Estrangeira</option>
-                            <option value="Poesia">Poesia</option>
-                            <option value="Teatro">Teatro</option>
-                            <option value="Crônica e Humor">Crônica e Humor</option>
-                            <option value="Literatura Infantojuvenil">Literatura Infantojuvenil</option>
-                             <option value="Romance">Romance</option>
-                            <option value="Fantasia">Fantasia</option>
-                            <option value="Suspense">Suspense</option>
-                            <option value="Terror">Terror</option>
-                            <option value="Aventura">Aventura</option>
-                            <option value="Drama">Drama</option>
-                            <option value="Misterio">Mistério</option>
-                            <option value="Policial">Policial</option>
+                            <optgroup label="Literatura">
+                                <option value="Ficção Nacional">Ficção Nacional</option>
+                                <option value="Ficção Estrangeira">Ficção Estrangeira</option>
+                                <option value="Poesia">Poesia</option>
+                                <option value="Teatro">Teatro</option>
+                                <option value="Crônica e Humor">Crônica e Humor</option>
+                                <option value="Literatura Infantojuvenil">Literatura Infantojuvenil</option>
+                                 <option value="Romance">Romance</option>
+                                <option value="Fantasia">Fantasia</option>
+                                <option value="Suspense">Suspense</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Misterio">Mistério</option>
+                                <option value="Policial">Policial</option>
+                            <optgroup/>
                             
-                             <option value="">---- Ciências Humanas ----</option>
-                             <option value="Historia">História</option>
-                             <option value="Filosofia">Filosofia</option>
-                             <option value="Sociologia">Sociologia</option>
-                             <option value="Psicologia">Psicologia</option>
-                             <option value="Geografia">Geografia</option>
-                             <option value="Antropologia">Antropologia</option>
-                             <option value="Educacao">Educação</option>
-                            <option value="Direito">Direito</option>
-                            <option value="Administração">Administração</option>
-                             
-                             <option value="">---- Ciências Exatas e Tecnologia ----</option>
-                             <option value="Programacao">Programação</option>
-                             <option value="Matemática">Matemática</option>
-                             <option value="Química">Química</option>
-                             <option value="Física">Física</option>
-                              <option value="Tecnologia">Tecnologia</option>
-                             
-                             
+                            <optgroup label="Ciências Humanas">
+                                <option value="Historia">História</option>
+                                <option value="Filosofia">Filosofia</option>
+                                <option value="Sociologia">Sociologia</option>
+                                <option value="Psicologia">Psicologia</option>
+                                <option value="Geografia">Geografia</option>
+                                <option value="Antropologia">Antropologia</option>
+                                <option value="Educacao">Educação</option>
+                               <option value="Direito">Direito</option>
+                               <option value="Administração">Administração</option>
+                            <optgroup/>
                             
-                              <!-- FALTA COMPLETAR -->
-                            <option value="Política">Política</option>
-                            <option value="Biografia">Biografia</option>
-                            <option value="Autoajuda">Autoajuda</option>
-                            <option value="Religioso">Religioso</option>
-                            <option value="Infantil">Infantil</option>
-                           
-                           
-                           
-                            <option value="Culinaria">Culinária</option>
+                            <optgroup label="Ciências Exatas e Tecnologia">
+                                <option value="Programacao">Programação</option>
+                                <option value="Matemática">Matemática</option>
+                                <option value="Química">Química</option>
+                                <option value="Física">Física</option>
+                                <option value="Tecnologia">Tecnologia</option>
+                            <optgroup/>
+                             
+                            <optgroup label="Artes">
+                                <option value="Artes plásticas">Artes plásticas</option>
+                                <option value="Música">Música</option>
+                                <option value="Cinema">Cinema</option>
+                                <option value="Fotografia">Fotografia</option>
+                                <option value="Design">Design</option>
+                            </optgroup>
+
+                            <optgroup label="Religião e Espiritualidade">
+                                <option value="Religiões comparadas">Religiões comparadas</option>
+                                <option value="Textos sagrados">Textos sagrados</option>
+                                <option value="Filosofia espiritual">Filosofia espiritual</option>
+                            </optgroup>
+
+                            <optgroup label="Desenvolvimento Pessoal">
+                                <option value="Autoajuda">Autoajuda</option>
+                                <option value="Motivação">Motivação</option>
+                                <option value="Relacionamentos">Relacionamentos</option>
+                                <option value="Saúde e bem-estar">Saúde e bem-estar</option>
+                            </optgroup>
+
+                            <optgroup label="Negócios e Economia">
+                                <option value="Administração">Administração</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finanças">Finanças</option>
+                                <option value="Economia">Economia</option>
+                                <option value="Empreendedorismo">Empreendedorismo</option>
+                            </optgroup>
+
+                            <optgroup label="Referência">
+                                <option value="Dicionários">Dicionários</option>
+                                <option value="Enciclopédias">Enciclopédias</option>
+                                <option value="Atlas">Atlas</option>
+                                <option value="Manuais técnicos">Manuais técnicos</option>
+                            </optgroup>
+
+                            <optgroup label="Biografias e Memórias">
+                                <option value="Biografias e Memórias">Biografias e Memórias</option>
+                            </optgroup>
+
+                            <optgroup label="Culinária e Estilo de Vida">
+                                <option value="Receitas">Receitas</option>
+                                <option value="Jardinagem">Jardinagem</option>
+                                <option value="Decoração">Decoração</option>
+                                <option value="Viagens">Viagens</option>
+                            </optgroup>
                        </select>
                     </div>
                     <div class="form-group text-center">
@@ -235,7 +272,7 @@
         </main>
         <footer class="text-center mt-5 mb-3">
             <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2026 Rodrigo Soares versão 2.01</p>
+              <p>&copy; 2026 Rodrigo Soares versão 2.1</p>
         </footer>
          <script>
                 function imprimirPdf() {

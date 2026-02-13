@@ -14,7 +14,7 @@
             <nav class="navbar navbar-expand-sm bg-black navbar-dark">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Dashboard</button></a>
+                  <a class="nav-link" th:href="@{/home}"><button class="btn btn-primary">Home</button></a>
                 </li> 
             </ul>
             <ul class="navbar-nav ms-auto">
@@ -49,11 +49,11 @@
               <div class="col-md-4">
                 <form class="form-container" action="/pesquisar-CpfUsuario" method="get">
                     <div class="form-group">
-                        <label for="cpf"><b>CPF:</b></label>
+                        <label for="cpf"><b>Cpf:</b></label>
                     <input type="text" name="cpf" class="form-control" id="cpf"
                         placeholder="000.000.000-00"
                         pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
-                        title="Digite um CPF no formato 000.000.000-00"required>
+                        title="Digite o número do CPF no formato 000.000.000-00"required>
                     </div>
                     <div class="form-group text-center">
                        <button type="submit" class="btn btn-primary">Buscar</button>  
@@ -79,7 +79,7 @@
                         <th scope="col">Telefone</th>
                         <th scope="col">Endereço</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                        <th class="nao-imprimir" scope="col">Deletar</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -89,8 +89,9 @@
                        <td th:text="${n.cpf}"></td>
                        <td th:text="${n.telefone}"></td>
                        <td th:text="${n.endereco}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">+</a></td>
-                        <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}">🗑</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">Abrir</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}"
+                         onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -111,7 +112,7 @@
                         <th scope="col">Telefone</th>
                         <th scope="col">Endereço</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Lixeira</th>
+                        <th class="nao-imprimir" scope="col">Deletar</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -121,8 +122,9 @@
                        <td th:text="${n.nome}"></td>
                        <td th:text="${n.telefone}"></td>
                        <td th:text="${n.endereco}"></td>
-                       <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">+</a></td>
-                        <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}">🗑</a></td>
+                       <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">Abrir</a></td>
+                        <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}"
+                        onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Delete</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -135,7 +137,7 @@
         </main>
         <footer class="text-center mt-5 mb-3">
             <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2025 RodrigoSoares</p>
+              <p>&copy; 2026 Rodrigo Soares versão 2.1</p>
         </footer>
          <script>
                 function imprimirPdf() {

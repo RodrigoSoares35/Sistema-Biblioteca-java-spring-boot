@@ -189,7 +189,7 @@
                        <td th:text="${l.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${l.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${l.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Deletar</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -211,7 +211,7 @@
                         <th scope="col">Localização</th>
                         <th scope="col">Status</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Deletar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -224,7 +224,7 @@
                         <td th:text="${a.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${a.id})}" class="btn btn-primary">Abrir</a></td>
                         <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${a.id})}"
-                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Delete</a></td>
+                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -246,7 +246,7 @@
                        <th scope="col">Localização</th>
                        <th scope="col">Status</th>
                        <th class="nao-imprimir" scope="col">Atualizar</th>
-                       <th class="nao-imprimir" scope="col">Excluir</th>
+                       <th class="nao-imprimir" scope="col">Lixeira</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -259,7 +259,7 @@
                        <td th:text="${c.disponivel ? 'Disponível' : 'Emprestado'}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarLivro/{id}(id=${c.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-livro/{id}(id=${c.id})}"
-                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Delete</a></td>
+                         onclick="return confirm('Tem certeza que deseja excluir este Livro:}?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>

@@ -79,7 +79,7 @@
                         <th scope="col">Telefone</th>
                         <th scope="col">Endereço</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Deletar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -91,7 +91,7 @@
                        <td th:text="${n.endereco}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}"
-                         onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Delete</a></td>
+                         onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -112,7 +112,7 @@
                         <th scope="col">Telefone</th>
                         <th scope="col">Endereço</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Deletar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -124,7 +124,7 @@
                        <td th:text="${n.endereco}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarUsuario/{id}(id=${n.id})}" class="btn btn-primary">Abrir</a></td>
                         <td class="nao-imprimir"><a th:href="@{/deletar-Usuario/{id}(id=${n.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Delete</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Usuário}?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>

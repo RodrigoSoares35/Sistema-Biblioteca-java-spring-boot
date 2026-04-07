@@ -79,7 +79,7 @@
                         <th scope="col">Emprestimo</th>
                         <th scope="col">Devolução</th>
                         <th class="nao-imprimir" scope="col">Atualizar</th>
-                        <th class="nao-imprimir" scope="col">Deletar</th>
+                        <th class="nao-imprimir" scope="col">Lixeira</th>
                      </tr>
                    </thead>
                    <tbody>
@@ -93,7 +93,7 @@
                        <td th:text="${l.dataDevolucao}"></td>
                        <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${l.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${l.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Delete</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Excluir️</a></td>
                      </tr>
                    </tbody>
                  </table>
@@ -130,7 +130,7 @@
                       <td th:text="${u.dataDevolucao}"></td>
                       <td class="nao-imprimir"><a th:href="@{/atualizarEmprestimo/{id}(id=${u.id})}" class="btn btn-primary">Abrir</a></td>
                        <td class="nao-imprimir"><a th:href="@{/deletar-emprestimo/{id}(id=${u.id})}"
-                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Delete</a></td>
+                        onclick="return confirm('Tem certeza que deseja excluir este Emprestimo?');"class="btn btn-danger">Excluir</a></td>
                      </tr>
                    </tbody>
                  </table>

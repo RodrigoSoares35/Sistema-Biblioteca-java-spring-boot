@@ -12,4 +12,5 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Integer>
 
     List<Emprestimo> findByUsuarioId(Integer usuario_id);
     
+    
 }

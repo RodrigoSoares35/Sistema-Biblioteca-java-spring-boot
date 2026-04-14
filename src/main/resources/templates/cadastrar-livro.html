@@ -18,140 +18,146 @@
         </ul>
     </nav>
     </header>
-    <main class="d-flex justify-content-center align-items-center" style="min-height: 70vh; margin-top: 0;">
-        <section>
-             <h1 class="text-center mb-4" Style="color: white" >Novo Livro</h1>
-             <hr>
-             <div th:if="${erro}" class="alert alert-danger">
-                <span th:text="${erro}"></span>
-            </div>
-             <div th:if="${salvo}" class="alert alert-success" role="alert">
-                <span th:text="${salvo}"></span>
-            </div>
-            <form style="width:900px;" th:action="@{/salvarLivro}" th:object="${livro}" method="post">
-                
-                  <div class="mb-3">
-                    <h4 for="nomeLivro" class="form-label"><b>Livro:</b></h4>
-                    <input type="text" th:field="*{nomeLivro}" class="form-control" id="nomeLivro" 
-                      minlength="3" maxlength="100" required>
-                </div>
-                 <div class="row mb-3">
-                    <div class="col-md-6">
-                        <h4 for="autor" class="form-label"><b>Autor:</b></h4>
-                        <input type="text" th:field="*{autor}" class="form-control" id="autor" 
+    <main class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+        <section class="col-12 col-md-8 col-lg-6">
+          <h1 class="text-center mb-4 text-white">Novo Livro</h1>
+          <hr>
+
+          <div th:if="${erro}" class="alert alert-danger">
+            <span th:text="${erro}"></span>
+          </div>
+          <div th:if="${salvo}" class="alert alert-success" role="alert">
+            <span th:text="${salvo}"></span>
+          </div>
+
+            <form th:action="@{/salvarLivro}" th:object="${livro}" method="post">
+                <div class="mb-3">
+                  <label for="nomeLivro" class="form-label"><b>Livro:</b></label>
+                  <input type="text" th:field="*{nomeLivro}" class="form-control" id="nomeLivro"
                          minlength="3" maxlength="100" required>
-                    </div>
-                    <div class="col-md-6">
-                        <h3 for="categoria" class="form-label"><b>Categoria:</b></h3>
-                        <select class="form-select" th:field="*{categoria}" required>
-                            <option value="">Selecione</option>
-                            <optgroup label="Literatura">
-                                <option value="Ficção Nacional">Ficção Nacional</option>
-                                <option value="Ficção Estrangeira">Ficção Estrangeira</option>
-                                <option value="Poesia">Poesia</option>
-                                <option value="Teatro">Teatro</option>
-                                <option value="Crônica e Humor">Crônica e Humor</option>
-                                <option value="Literatura Infantojuvenil">Literatura Infantojuvenil</option>
-                                 <option value="Romance">Romance</option>
-                                <option value="Fantasia">Fantasia</option>
-                                <option value="Suspense">Suspense</option>
-                                <option value="Terror">Terror</option>
-                                <option value="Aventura">Aventura</option>
-                                <option value="Drama">Drama</option>
-                                <option value="Misterio">Mistério</option>
-                                <option value="Policial">Policial</option>
-                            <optgroup/>
-                            
-                            <optgroup label="Ciências Humanas">
-                                <option value="Historia">História</option>
-                                <option value="Filosofia">Filosofia</option>
-                                <option value="Sociologia">Sociologia</option>
-                                <option value="Psicologia">Psicologia</option>
-                                <option value="Geografia">Geografia</option>
-                                <option value="Antropologia">Antropologia</option>
-                                <option value="Educacao">Educação</option>
-                               <option value="Direito">Direito</option>
-                               <option value="Administração">Administração</option>
-                            <optgroup/>
-                            
-                            <optgroup label="Ciências Exatas e Tecnologia">
-                                <option value="Programacao">Programação</option>
-                                <option value="Matemática">Matemática</option>
-                                <option value="Química">Química</option>
-                                <option value="Física">Física</option>
-                                <option value="Tecnologia">Tecnologia</option>
-                            <optgroup/>
-                             
-                            <optgroup label="Artes">
-                                <option value="Artes plásticas">Artes plásticas</option>
-                                <option value="Música">Música</option>
-                                <option value="Cinema">Cinema</option>
-                                <option value="Fotografia">Fotografia</option>
-                                <option value="Design">Design</option>
-                            </optgroup>
-
-                            <optgroup label="Religião e Espiritualidade">
-                                <option value="Religiões comparadas">Religiões comparadas</option>
-                                <option value="Textos sagrados">Textos sagrados</option>
-                                <option value="Filosofia espiritual">Filosofia espiritual</option>
-                            </optgroup>
-
-                            <optgroup label="Desenvolvimento Pessoal">
-                                <option value="Autoajuda">Autoajuda</option>
-                                <option value="Motivação">Motivação</option>
-                                <option value="Relacionamentos">Relacionamentos</option>
-                                <option value="Saúde e bem-estar">Saúde e bem-estar</option>
-                            </optgroup>
-
-                            <optgroup label="Negócios e Economia">
-                                <option value="Administração">Administração</option>
-                                <option value="Marketing">Marketing</option>
-                                <option value="Finanças">Finanças</option>
-                                <option value="Economia">Economia</option>
-                                <option value="Empreendedorismo">Empreendedorismo</option>
-                            </optgroup>
-
-                            <optgroup label="Referência">
-                                <option value="Dicionários">Dicionários</option>
-                                <option value="Enciclopédias">Enciclopédias</option>
-                                <option value="Atlas">Atlas</option>
-                                <option value="Manuais técnicos">Manuais técnicos</option>
-                            </optgroup>
-
-                            <optgroup label="Biografias e Memórias">
-                                <option value="Biografias e Memórias">Biografias e Memórias</option>
-                            </optgroup>
-
-                            <optgroup label="Culinária e Estilo de Vida">
-                                <option value="Receitas">Receitas</option>
-                                <option value="Jardinagem">Jardinagem</option>
-                                <option value="Decoração">Decoração</option>
-                                <option value="Viagens">Viagens</option>
-                            </optgroup>
-                       </select>
-                    </div>
-                </div>   
-                 <div class="row mb-3">
-                    <div class="col-md-6">
-                        <h4 for="localizacao" class="form-label"><b>Localização:</b></h4>
-                        <input type="text" th:field="*{localizacao}" class="form-control" id="localizacao">
-                    </div>
-                    
-                </div>   
-                <hr>
-                <div class="d-flex justify-content-center align-items-center">
-                    <button type="submit" class=" btn btn-success mb-6" style="width: 10em;
-                            border-radius: 6em; align-items: center"><h4>Salvar</h4></button>
                 </div>
-            </form>
+
+                <div class="row mb-3">
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label for="autor" class="form-label"><b>Autor:</b></label>
+                    <input type="text" th:field="*{autor}" class="form-control" id="autor"
+                           minlength="3" maxlength="100" required>
+                  </div>
+                    <div class="col-md-6">
+                      <label for="categoria" class="form-label"><b>Categoria:</b></label>
+                      <select class="form-select" th:field="*{categoria}" required>
+                        <option value="">Selecione</option>
+                           <optgroup label="Literatura">
+                         <option value="Ficção Nacional">Ficção Nacional</option>
+                            <option value="Ficção Estrangeira">Ficção Estrangeira</option>
+                            <option value="Poesia">Poesia</option>
+                            <option value="Teatro">Teatro</option>
+                            <option value="Crônica e Humor">Crônica e Humor</option>
+                            <option value="Literatura Infantojuvenil">Literatura Infantojuvenil</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Fantasia">Fantasia</option>
+                            <option value="Suspense">Suspense</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Misterio">Mistério</option>
+                            <option value="Policial">Policial</option>
+                        <optgroup/>
+
+                        <optgroup label="Ciências Humanas">
+                            <option value="Historia">História</option>
+                            <option value="Filosofia">Filosofia</option>
+                            <option value="Sociologia">Sociologia</option>
+                            <option value="Psicologia">Psicologia</option>
+                            <option value="Geografia">Geografia</option>
+                            <option value="Antropologia">Antropologia</option>
+                            <option value="Educacao">Educação</option>
+                            <option value="Direito">Direito</option>
+                            <option value="Administração">Administração</option>
+                        <optgroup/>
+
+                        <optgroup label="Ciências Exatas e Tecnologia">
+                            <option value="Programacao">Programação</option>
+                            <option value="Matemática">Matemática</option>
+                            <option value="Química">Química</option>
+                            <option value="Física">Física</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                        <optgroup/>
+
+                        <optgroup label="Artes">
+                            <option value="Artes plásticas">Artes plásticas</option>
+                            <option value="Música">Música</option>
+                            <option value="Cinema">Cinema</option>
+                            <option value="Fotografia">Fotografia</option>
+                            <option value="Design">Design</option>
+                        </optgroup>
+
+                        <optgroup label="Religião e Espiritualidade">
+                            <option value="Religiões comparadas">Religiões comparadas</option>
+                            <option value="Textos sagrados">Textos sagrados</option>
+                            <option value="Filosofia espiritual">Filosofia espiritual</option>
+                        </optgroup>
+
+                        <optgroup label="Desenvolvimento Pessoal">
+                            <option value="Autoajuda">Autoajuda</option>
+                            <option value="Motivação">Motivação</option>
+                            <option value="Relacionamentos">Relacionamentos</option>
+                            <option value="Saúde e bem-estar">Saúde e bem-estar</option>
+                        </optgroup>
+
+                        <optgroup label="Negócios e Economia">
+                            <option value="Administração">Administração</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finanças">Finanças</option>
+                            <option value="Economia">Economia</option>
+                            <option value="Empreendedorismo">Empreendedorismo</option>
+                        </optgroup>                                    
+
+                        <optgroup label="Referência">
+                            <option value="Dicionários">Dicionários</option>
+                            <option value="Enciclopédias">Enciclopédias</option>
+                            <option value="Atlas">Atlas</option>
+                            <option value="Manuais técnicos">Manuais técnicos</option>
+                        </optgroup>
+
+                        <optgroup label="Biografias e Memórias">
+                            <option value="Biografias e Memórias">Biografias e Memórias</option>
+                        </optgroup>
+
+                        <optgroup label="Culinária e Estilo de Vida">
+                            <option value="Receitas">Receitas</option>
+                            <option value="Jardinagem">Jardinagem</option>
+                            <option value="Decoração">Decoração</option>
+                            <option value="Viagens">Viagens</option>
+                       </optgroup>                   
+
+                      </select>
+                    </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="localizacao" class="form-label"><b>Localização:</b></label>
+              <input type="text" th:field="*{localizacao}" class="form-control" id="localizacao">
+            </div>
+
+            <hr>
+            <div class="d-flex justify-content-center">
+              <button type="submit" class="btn btn-success px-5 rounded-pill">
+                Salvar
+              </button>
+            </div>
+          </form>
         </section>
-    </main>
-    <footer>
-          <div class="text-center mt-1 mb-1">
-              <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
-              <p>&copy; 2026 Rodrigo Soares versão 2.1</p>
-       </div>
-    </footer>
+</main>
+
+<footer>
+  <div class="text-center mt-3 mb-3">
+    <img th:src="@{/img/logo.png}" alt="Logo" class="img-fluid" style="width: 10%;">
+    <p>&copy; 2026 Rodrigo Soares versão 2.1</p>
+  </div>
+</footer>
+
+
      <!-- Link js e bootstrap   -->
    <script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
    <script th:src="@{/js/app.js}"></script>
